@@ -7,38 +7,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import pandas as pd
 from sqlalchemy.orm import Session
 from src.config.database import engine, SessionLocal
-from src.database.models import User, Restaurant, Order, Delivery, Review, Campaign
+from src.database.models import User, Restaurant, Order, Delivery, Review
 from datetime import datetime
-
-def load_campaigns(session: Session, csv_path: str):
-    """Load campaigns first"""
-    print("Loading campaigns...")
-    
-    if not os.path.exists(csv_path):
-        print("  Campaigns file not found, skipping...")
-        return
-    
-    df = pd.read_csv(csv_path)
-    
-    for idx, row in df.iterrows():
-        campaign = Campaign(
-            campaign_id=int(row['campaign_id']),
-            campaign_name=row['campaign_name'],
-            campaign_type=row['campaign_type'],
-            start_date=pd.to_datetime(row['start_date']).date(),
-            end_date=pd.to_datetime(row['end_date']).date(),
-            target_segment=row['target_segment'],
-            discount_percentage=float(row['discount_percentage']) if pd.notna(row['discount_percentage']) else None,
-            channel=row['channel'],
-            budget=float(row['budget']),
-            reach=int(row['reach']),
-            conversions=int(row['conversions']) if pd.notna(row['conversions']) else 0,
-            revenue_generated=float(row['revenue_generated']) if pd.notna(row['revenue_generated']) else 0.0
-        )
-        session.add(campaign)
-    
-    session.commit()
-    print(f"✓ Loaded {len(df)} campaigns")
 
 def load_users(session: Session, csv_path: str):
     print("Loading users...")
@@ -180,11 +150,9 @@ def main():
     session = SessionLocal()
     
     try:
-        # Load in correct order to respect foreign key constraints
-        load_campaigns(session, 'data/raw/campaigns.csv')  # First
         load_users(session, 'data/raw/users.csv')
         load_restaurants(session, 'data/raw/restaurants.csv')
-        load_orders(session, 'data/raw/orders.csv')  # After campaigns
+        load_orders(session, 'data/raw/orders.csv')
         load_deliveries(session, 'data/raw/deliveries.csv')
         load_reviews(session, 'data/raw/reviews.csv')
         
@@ -194,7 +162,6 @@ def main():
     except Exception as e:
         print(f"\n✗ Error: {e}")
         session.rollback()
-        raise
     finally:
         session.close()
 
