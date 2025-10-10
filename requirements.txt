@@ -13,3 +13,8 @@ xgboost
 textblob
 pydantic
 pytest
+folium
+streamlit-folium
+reportlab
+Pillow
+branca

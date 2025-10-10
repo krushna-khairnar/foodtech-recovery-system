@@ -84,4 +84,32 @@ python scripts/load_data.py
     """)
 
 st.markdown("---")
+
+# Add this before the final st.info() in app.py
+
+st.markdown("---")
+st.subheader("🆕 New Features")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.info("""
+    **📄 Automated Reports**
+    Generate comprehensive PDF reports with:
+    - Executive summaries
+    - KPI dashboards
+    - Strategic recommendations
+    - Ready for stakeholder distribution
+    """)
+
+with col2:
+    st.success("""
+    **🗺️ Geospatial Analytics**
+    Interactive maps showing:
+    - SLA compliance by zone
+    - Order density heatmaps
+    - Restaurant distribution
+    - Location-based insights
+    """)
+
 st.info("💡 **Tip**: Select a module from the sidebar to get started!")
