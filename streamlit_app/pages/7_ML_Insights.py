@@ -339,9 +339,21 @@ try:
         
         if customer_id:
             # Get customer data
-            customer_churn = churn_predictions[churn_predictions['user_id'] == customer_id].iloc[0]
-            customer_clv = clv_predictions[clv_predictions['user_id'] == customer_id].iloc[0]
-            customer_info = users_df[users_df['user_id'] == customer_id].iloc[0]
+            # Safely get data for the selected customer
+            customer_churn_data = churn_predictions[churn_predictions['user_id'] == customer_id]
+            customer_clv_data = clv_predictions[clv_predictions['user_id'] == customer_id]
+            customer_info_data = users_df[users_df['user_id'] == customer_id]
+            customer_orders = orders_df[orders_df['user_id'] == customer_id]
+
+            if customer_churn_data.empty or customer_clv_data.empty or customer_info_data.empty:
+                st.warning(f"⚠️ Data not found for user_id: {customer_id}. Please select another customer.")
+                st.stop()
+                
+            # Now safely access the first row
+            customer_churn = customer_churn_data.iloc[0]
+            customer_clv = customer_clv_data.iloc[0]
+            customer_info = customer_info_data.iloc[0]
+
             customer_orders = orders_df[orders_df['user_id'] == customer_id]
             
             st.markdown("---")

@@ -35,6 +35,14 @@ def load_users(session: Session, csv_path: str):
             session.commit()
             print(f"  Loaded {idx + 1} users...")
     
+    # Prepare data for bulk insert
+    df['signup_date'] = pd.to_datetime(df['signup_date']).dt.date
+    df['first_order_date'] = pd.to_datetime(df['first_order_date'], errors='coerce').dt.date
+    df['last_order_date'] = pd.to_datetime(df['last_order_date'], errors='coerce').dt.date
+    df['pincode'] = df['pincode'].astype(str)
+    # Convert DataFrame to list of dictionaries
+    data = df.to_dict(orient='records')
+    session.bulk_insert_mappings(User, data)
     session.commit()
     print(f"✓ Loaded {len(df)} users")
 
@@ -60,6 +68,10 @@ def load_restaurants(session: Session, csv_path: str):
         )
         session.add(restaurant)
     
+    df['partnership_start_date'] = pd.to_datetime(df['partnership_start_date']).dt.date
+    df['pincode'] = df['pincode'].astype(str)
+    data = df.to_dict(orient='records')
+    session.bulk_insert_mappings(Restaurant, data)
     session.commit()
     print(f"✓ Loaded {len(df)} restaurants")
 
@@ -87,6 +99,11 @@ def load_orders(session: Session, csv_path: str):
             session.commit()
             print(f"  Loaded {idx + 1} orders...")
     
+    df['order_date'] = pd.to_datetime(df['order_date']).dt.date
+    df['order_time'] = pd.to_datetime(df['order_time'], format='%H:%M:%S').dt.time
+    df['campaign_id'] = df['campaign_id'].astype('Int64') # Handle NA for integer columns
+    data = df.to_dict(orient='records')
+    session.bulk_insert_mappings(Order, data)
     session.commit()
     print(f"✓ Loaded {len(df)} orders")
 
@@ -113,6 +130,9 @@ def load_deliveries(session: Session, csv_path: str):
             session.commit()
             print(f"  Loaded {idx + 1} deliveries...")
     
+    df['delivery_rating'] = df['delivery_rating'].astype('Float64')
+    data = df.to_dict(orient='records')
+    session.bulk_insert_mappings(Delivery, data)
     session.commit()
     print(f"✓ Loaded {len(df)} deliveries")
 
@@ -139,6 +159,9 @@ def load_reviews(session: Session, csv_path: str):
             session.commit()
             print(f"  Loaded {idx + 1} reviews...")
     
+    df['review_date'] = pd.to_datetime(df['review_date']).dt.date
+    data = df.to_dict(orient='records')
+    session.bulk_insert_mappings(Review, data)
     session.commit()
     print(f"✓ Loaded {len(df)} reviews")
 

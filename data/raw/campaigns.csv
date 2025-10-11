@@ -1,0 +1,21 @@
+campaign_id,campaign_name,campaign_type,start_date,end_date,target_segment,discount_percentage,channel,budget,reach,conversions,revenue_generated
+1,Win-back - Champions - Mar 2025,Win-back,2025-03-08,2025-03-22,Champions,15,Email,436123,11717,0,0.0
+2,Restaurant Promotion - New - Jan 2025,Restaurant Promotion,2025-01-01,2025-01-10,New,15,Email,171981,38118,0,0.0
+3,Restaurant Promotion - Loyal - May 2025,Restaurant Promotion,2025-05-14,2025-05-28,Loyal,25,Email,358944,23231,0,0.0
+4,Loyalty - All - Apr 2025,Loyalty,2025-04-11,2025-04-26,All,15,Email,162886,27059,0,0.0
+5,Win-back - New - Jan 2025,Win-back,2025-01-12,2025-01-30,New,30,In-App,188685,7847,0,0.0
+6,Restaurant Promotion - Champions - Apr 2025,Restaurant Promotion,2025-04-03,2025-04-27,Champions,20,SMS,484846,46198,0,0.0
+7,Restaurant Promotion - Loyal - Jan 2025,Restaurant Promotion,2025-01-02,2025-01-30,Loyal,15,Email,455310,23965,0,0.0
+8,Loyalty - Champions - Apr 2025,Loyalty,2025-04-09,2025-04-30,Champions,40,Push,487314,28909,0,0.0
+9,First Order - At-Risk - Jun 2025,First Order,2025-06-07,2025-07-05,At-Risk,20,Email,417955,49796,0,0.0
+10,Restaurant Promotion - All - Jun 2025,Restaurant Promotion,2025-06-06,2025-06-30,All,40,In-App,178351,15708,0,0.0
+11,Referral - At-Risk - Jun 2025,Referral,2025-06-21,2025-07-20,At-Risk,30,SMS,165141,49866,0,0.0
+12,Win-back - Loyal - Jun 2025,Win-back,2025-06-27,2025-07-05,Loyal,50,SMS,215388,31290,0,0.0
+13,Win-back - Loyal - Jun 2025,Win-back,2025-06-19,2025-07-18,Loyal,20,In-App,161477,47954,0,0.0
+14,Referral - All - Jun 2025,Referral,2025-06-15,2025-06-26,All,20,SMS,123206,21162,0,0.0
+15,Restaurant Promotion - New - Oct 2025,Restaurant Promotion,2025-10-12,2025-10-26,New,15,Email,317138,37343,0,0.0
+16,Win-back - Champions - Aug 2025,Win-back,2025-08-21,2025-09-02,Champions,50,Email,406768,32666,0,0.0
+17,Referral - New - Oct 2025,Referral,2025-10-17,2025-11-01,New,30,Email,56019,49583,0,0.0
+18,Restaurant Promotion - At-Risk - Sep 2025,Restaurant Promotion,2025-09-04,2025-09-20,At-Risk,25,Email,132920,34735,0,0.0
+19,First Order - Lost - Aug 2025,First Order,2025-08-17,2025-08-27,Lost,50,Push,377837,24558,0,0.0
+20,Loyalty - At-Risk - Aug 2025,Loyalty,2025-08-18,2025-09-10,At-Risk,10,In-App,364019,26243,0,0.0

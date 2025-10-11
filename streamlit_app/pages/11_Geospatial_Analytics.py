@@ -56,15 +56,17 @@ try:
             
             # Style the dataframe
             def color_sla(val):
+                """Color-code SLA % values with high-contrast shades."""
                 if val >= 85:
-                    return 'background-color: #d4edda'
+                    return 'background-color: #28a745; color: white;'   # Dark green
                 elif val >= 70:
-                    return 'background-color: #fff3cd'
+                    return 'background-color: #ffc107; color: black;'   # Amber/yellow
                 else:
-                    return 'background-color: #f8d7da'
-            
+                    return 'background-color: #dc3545; color: white;'   # Dark red
+
             styled_df = zone_stats.style.applymap(color_sla, subset=['SLA Compliance %'])
             st.dataframe(styled_df, use_container_width=True)
+
         
         # Generate map
         with st.spinner("Generating SLA compliance map..."):
