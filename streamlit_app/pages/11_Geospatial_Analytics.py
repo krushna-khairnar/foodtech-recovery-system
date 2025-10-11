@@ -65,7 +65,8 @@ try:
                     return 'background-color: #dc3545; color: white;'   # Dark red
 
             styled_df = zone_stats.style.applymap(color_sla, subset=['SLA Compliance %'])
-            st.dataframe(styled_df, use_container_width=True)
+            st.markdown(styled_df.to_html(escape=False, index=False), unsafe_allow_html=True)
+
 
         
         # Generate map
