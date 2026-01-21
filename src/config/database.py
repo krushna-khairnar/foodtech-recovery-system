@@ -3,7 +3,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from src.config.settings import DATABASE_URL, SQLITE_URL
 
-USE_SQLITE = False
+USE_SQLITE = True
 
 if USE_SQLITE:
     SQLALCHEMY_DATABASE_URL = SQLITE_URL
