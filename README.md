@@ -94,8 +94,3 @@ streamlit run app.py
 - Run migrations / create tables  
 
 ---
-
-## 👨‍💻 Contributors
-
-- **Krushna Khairnar** – Backend (FastAPI), Frontend (Streamlit)  
-- Team members from Hackathon
